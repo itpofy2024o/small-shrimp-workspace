@@ -7,17 +7,17 @@
 # Step 1: exec mkdir -p ~/.openclaw/workspace/workspace-thinker/think-tank/
 #         AND mkdir -p ~/.openclaw/workspace/workspace-thinker/think-tank/monetisation/
 
-# Step 2: Find the 6 most recent news_summary_*.md files.
+# Step 2: Find the 2 most recent news_summary_*.md files.
 #         Look in: ~/.openclaw/workspace/workspace-news/news/
 #         Pattern: news_summary_*.md
-#         Use exec: ls -t workspace-news/news/news_summary_*.md 2>/dev/null | head -6
-#         If fewer than 6 exist: use however many are available. Do not stop.
+#         Use exec: ls -t workspace-news/news/news_summary_*.md 2>/dev/null | head -2
+#         If fewer than 2 exist: use however many are available. Do not stop.
 
-# Step 3: Find the 12 most recent news_wide_*.md files.
+# Step 3: Find the 6 most recent news_wide_*.md files.
 #         Look in: ~/.openclaw/workspace/workspace-news/news/
 #         Pattern: news_wide_*.md
-#         Use exec: ls -t workspace-news/news/news_wide_*.md 2>/dev/null | head -12
-#         If fewer than 12 exist: use however many are available. Do not stop.
+#         Use exec: ls -t workspace-news/news/news_wide_*.md 2>/dev/null | head -6
+#         If fewer than 6 exist: use however many are available. Do not stop.
 
 # Step 4: Find the 8 most recent news_narrow_*.md files.
 #         Look in: ~/.openclaw/workspace/workspace-news/news/
