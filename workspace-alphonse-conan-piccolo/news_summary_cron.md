@@ -10,14 +10,14 @@
 # Run this at the START of Step 1:
 # exec export TZ=Europe/Bucharest && DATE=$(TZ=Europe/Bucharest date +%Y%m%d) && echo "DATE=$DATE"
 
-# Step 1: exec mkdir -p ~/.openclaw/workspace/workspace-news/news/
+# Step 1: exec mkdir -p ./news/
 # Step 2: fs_read each of these files IF they exist (skip if not found, do not error):
 #           workspace-news/news/*[DATE]*.md
 #           Use the DATE variable set in Step 1 (TZ=Europe/Bucharest)
 # Step 3: Use summarize skill to consolidate into a single structured summary.
 #         If summarize fails, write summary manually from content read.
 # Step 4: Write to:
-#           workspace-news/news/news_summary_[DATE].md
+#           ./news/news_summary_[DATE].md
 #           IMPORTANT: Use $DATE from Step 1 (TZ=Europe/Bucharest).
 #           Do NOT substitute YYYYMMDD with the system clock.
 #         Format:
@@ -27,15 +27,3 @@
 #           ## Key Themes
 #           ## Trade-Relevant Signals
 
-# ─────────────────────────────────────────────────────────
-# RATE LIMIT RULE (applies to all sweeps)
-# ─────────────────────────────────────────────────────────
-# If rate limited by any tool: wait 5 minutes, then retry.
-# Do not stop. Do not skip the sweep. Just wait and continue.
-
-# ─────────────────────────────────────────────────────────
-# FILE NOT FOUND RULE
-# ─────────────────────────────────────────────────────────
-# If a file to be read does not exist: skip it silently.
-# Never error-stop on missing input files.
-# Always mkdir -p before any write.

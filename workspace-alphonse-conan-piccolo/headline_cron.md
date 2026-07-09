@@ -6,7 +6,7 @@
 # DATE = YYYYMMDD of today in Australia/Perth
 # TIMESTAMP = YYYY-MM-DD HH:MM:SS of the sweep in Australia/Perth
 
-# Step 1: exec mkdir -p ~/.openclaw/workspace/workspace-news/news/
+# Step 1: exec mkdir -p ./news/
 # Step 2: Use ddg-web-search skill first. If unavailable, use news-summary. If unavailable, use agent browser. If unavailable, use tavily (tavily, tavily_search, tavily_extract). And If still failed, wait 5 minutes and retry.
 #         Search for ALL that is in International headlines whether it is related to one nation or one famous person or across boarders in the last 3.5 hours counting from TIMESTAMP. Use search terms: "international news", "world news", "global news", "international headlines", "world headlines", "global headlines". 
 # ⚠️ Step 2b: QMD/LOCAL SEARCH PROHIBITION
@@ -23,16 +23,16 @@
 #           - Reject homepage URLs (domain.com/ only)
 #           - Reject section/category pages (domain.com/technology/, domain.com/business/, etc.)
 #           - Accept only direct article URLs with date paths (e.g. /2026/04/30/slug) or article slugs
-#         Command: echo "$URL" | python3 ~/.openclaw/workspace/workspace-coder/fixes/url_guard.py
+#         Command: echo "$URL" | python3 ./fixes/url_guard.py
 #         If URL fails validation, find replacement article or drop entry.
 
 # Step 3b: SURGICAL ASSESSMENT — If any CRITICAL stories require deeper analysis
 #           (geopolitical risk, market impact, supply chain disruption), produce a surgical assessment
-#           and save to: ~/.openclaw/workspace/workspace-news/news/surgical_assessment_[DATE]_[SLOT].md
+#           and save to: ./news/surgical_assessment_[DATE]_[SLOT].md
 #           This is the ONLY correct save location for surgical assessments. Do NOT save elsewhere.
 
 # Step 4: Write output to:
-#         ~/.openclaw/workspace/workspace-news/news/news_wide_[DATE]_[SLOT].md
+#         ./news/news_wide_[DATE]_[SLOT].md
 #         Format per entry (prolific, detailed):
 #           ### [HH:MM] Source Name
 #             **Headline:** Full headline text (not truncated)
@@ -43,16 +43,3 @@
 #             **Domain:** categorise the news into class such as entertainment, military, religion, fun, as such
 #           Use markdown ### for each entry header, and indent subsequent fields by two spaces.
 # Step 5: If any CRITICAL stories found: Telegram alert with one-line summary per story
-
-# ─────────────────────────────────────────────────────────
-# RATE LIMIT RULE (applies to all sweeps)
-# ─────────────────────────────────────────────────────────
-# If rate limited by any tool: wait 5 minutes, then retry.
-# Do not stop. Do not skip the sweep. Just wait and continue.
-
-# ─────────────────────────────────────────────────────────
-# FILE NOT FOUND RULE
-# ─────────────────────────────────────────────────────────
-# If a file to be read does not exist: skip it silently.
-# Never error-stop on missing input files.
-# Always mkdir -p before any write.

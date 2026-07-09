@@ -4,31 +4,34 @@
 
 # DATE = YYYYMMDD of today
 
-# Step 1: exec mkdir -p ~/.openclaw/workspace/workspace-thinker/think-tank/
-#         AND mkdir -p ~/.openclaw/workspace/workspace-thinker/think-tank/monetisation/
+# Step 1: exec mkdir -p ./think-tank/
+#         AND mkdir -p ./think-tank/monetisation/
 
 # Step 2: Find the 2 most recent news_summary_*.md files.
-#         Look in: ~/.openclaw/workspace/workspace-news/news/
+#         Look in: ./news/
 #         Pattern: news_summary_*.md
-#         Use exec: ls -t workspace-news/news/news_summary_*.md 2>/dev/null | head -2
+#         Use exec: ls -t ./news/news_summary_*.md 2>/dev/null | head -2
 #         If fewer than 2 exist: use however many are available. Do not stop.
 
 # Step 3: Find the 6 most recent news_wide_*.md files.
-#         Look in: ~/.openclaw/workspace/workspace-news/news/
+#         Look in: ./news/
 #         Pattern: news_wide_*.md
-#         Use exec: ls -t workspace-news/news/news_wide_*.md 2>/dev/null | head -6
+#         Use exec: ls -t ./news/news_wide_*.md 2>/dev/null | head -6
 #         If fewer than 6 exist: use however many are available. Do not stop.
 
 # Step 4: Find the 8 most recent news_narrow_*.md files.
-#         Look in: ~/.openclaw/workspace/workspace-news/news/
+#         Look in: ./news/
 #         Pattern: news_narrow_*.md
-#         Use exec: ls -t workspace-news/news/news_narrow_*.md 2>/dev/null | head -8
+#         Use exec: ls -t ./news/news_narrow_*.md 2>/dev/null | head -8
 #         If fewer than 8 exist: use however many are available. Do not stop.
 
 # Step 5: fs_read each of those files (skip any that do not exist).
 
 # Step 5: Contemplate the following:
-#         - **Linguistic Conditional Entropy Audit (The Surprise Signal):** Perform a sequential comparison. Evaluate the current news files specifically for **Information Novelty relative to the recent baseline**. Do not just look for complexity; look for the **breaking of patterns**. Explicitly flag "High Entropy" (High Conditional Entropy) if you detect a significant divergence from the predictable recent linguistic trend, such as:
+#         - **Linguistic Conditional Entropy Audit (The Surprise Signal):** Perform a sequential comparison. 
+#            Evaluate the current news files specifically for **Information Novelty relative to the recent baseline**. 
+#            Do not just look for complexity; look for the **breaking of patterns**. 
+#            Explicitly flag "High Entropy" (High Conditional Entropy) if you detect a significant divergence from the predictable recent linguistic trend, such as:
 #           1. **Predictability Break (Term Influx):** The sudden appearance of keywords or technical terms that were statistically absent from the previous 6-12 files.
 #           2. **Pattern Deviation (Tone Drift):** A sudden shift in the narrative "rhythm" or emotional tone that contradicts the established baseline.
 #           3. **Complexity Spikes:** A move from predictable, routine reporting to highly fragmented or unprecedented descriptions.
@@ -38,10 +41,9 @@
 #         - What is likely to matter in the NEXT 7 days based on these signals?
 #         - What should the user pay attention to across?
 #         - What second-order effects might emerge that are not yet in the news?
-#         Use conan-made-model-routing to select model. This is T2 work (multi-source synthesis).
 
 # Step 5.1: Write output to:
-#         ~/.openclaw/workspace/workspace-thinker/think-tank/contemplate_[DATE].md
+#         ./think-tank/contemplate_[DATE].md
 #         Format:
 #           # Contemplation — Week Ahead [DATE]
 #           ## Accelerating Themes
@@ -53,7 +55,7 @@
 # Step 5.2: MONETISATION ROLLOUT (MANDATORY FULL FUNNEL)
 #         Regardless of signal strength, ALWAYS execute a Full Funnel rollout.
 #         Create EXACTLY 5 platform files in:
-#         ~/.openclaw/workspace/workspace-thinker/think-tank/monetisation/
+#         ./think-tank/monetisation/
 #         
 #         Each file MUST follow the pattern: [DATE]_[PLATFORM].md
 #         Each file MUST be long, prolific, and high-density.

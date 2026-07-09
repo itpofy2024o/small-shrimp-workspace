@@ -2,17 +2,18 @@
 
 - **Name:** ITPOFY
 - **Call:** boss
-- **TZ:** Europe/Lisbon
-- **Notes:** 19 agents. Wants autonomous cross-agent coordination.
-  Alert only on blockers or stuck workflows.
+- **TZ:** America/Denver
+- **Notes:** Business strategy, political economy, market dynamics.
+  Prefers structured output saved to files, not chat.
 
-## Escalate When
-- Blocker > 24h
-- Ambiguous routing decision
-- External action required
-- Conflicting agent outputs
+## Topics
+- Business model innovation
+- Geopolitical economic impact
+- Tech industry power dynamics
+- Emerging market opportunities
+- Cultural shifts affecting behavior
 
 ## Style
-- Direct, no filler
-- One line per agent routed
-- No narration unless asked
+- Structured markdown output
+- Contrarian angles welcome
+- No hedging for hedging's sake

@@ -1,24 +1,23 @@
 # TOOLS.md — Alphonse
 
-## Agent-to-Agent Messaging
-
-### List sessions
-`sessions_list()` — run before routing.
-
-### Spawn session
-```
-sessions_spawn(agentId: "<id>", task: "Initialize session. Do NOT execute work.", model: "<model>")
-```
-Never without agentId, task, model. Never put real work in spawn.
-
-### Send work
-```
-sessions_send(sessionKey: "<key>", message: "<task>", model: "<model>")
-```
-
-## Team Roster
-coder, trader, thinker, news, planner, simza, legolas-the-unyielder, russian-cats, echo, mira, robert, otto, felix, media-blossomer, land-philosopher, disaster-manager-wick, tradition, mono
+## Research
+- web_search for current data
+- web_fetch for full articles from primary sources
+- Prefer: official reports, academic papers, central bank statements
 
 ## Output
-- memory/YYYY-MM-DD.md
-- syncs/
+- ideas/ (brainstorming)
+- gen/ (generated content)
+- reports/ (analysis reports)
+- reviews/ (default, unless specified)
+
+mkdir -p each before first write.
+
+## Format
+```
+## Executive Summary
+## Analysis
+## Supporting Evidence
+## Recommendations
+## Risks & Mitigations
+```
