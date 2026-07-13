@@ -2,36 +2,39 @@ import sys
 import re
 
 def validate_url(url):
+    url = url.strip()
     # Reject Wikipedia
-    if "wikipedia.org/wiki/" in url:
+    if "en.wikipedia.org/wiki/" in url:
         return False
     
-    # Reject homepages (very basic check: if it's just domain.com/)
-    pattern_homepage = re.compile(r'^https?://[a-zA-Z0-9.-]+\/?$')
-    if pattern_homepage.match(url):
+    # Reject homepage URLs (domain only)
+    homepage_pattern = re.compile(r'^https?://[^/]+/?$')
+    if homepage_pattern.match(url):
         return False
+    
+    # Reject section/category pages
+    # We want to reject URLs that are just the domain + a category path
+    category_patterns = [
+        'technology', 'business', 'science', 'health', 
+        'sports', 'climate', 'education', 'world',
+        'politics', 'nyregion', 'section', 'news', 'topics'
+    ]
+    
+    path_match = re.search(r'https?://[^/]+(/[^/?#]*)', url)
+    if path_match:
+        path = path_match.group(1).rstrip('/')
+        clean_path = path.lstrip('/')
+        if clean_path.lower() in category_patterns:
+            return False
 
-    # Reject section/category pages (e.g., domain.com/technology/)
-    # We look for patterns like /keyword/ at the end of the URL
-    section_keywords = ['technology', 'business', 'world', 'politics', 'sports', 'entertainment', 'lifestyle', 'science', 'health', 'finance', 'media', 'culture', 'travel', 'opinion', 'americas', 'middleeast', 'europe', 'asia', 'australia', 'canada']
-    for keyword in section_keywords:
-        # Matches /keyword/ or /keyword
-        if re.search(rf'/{keyword}(/|$)', url):
-            # But we must allow it if it's part of a larger path like /world/article-slug
-            # So we check if there is anything AFTER the keyword
-            match = re.search(rf'/{keyword}(/|$)', url)
-            if match:
-                # If there is content after the match, it's likely an article
-                remaining = url[match.end():]
-                if not remaining or remaining == "/":
-                    return False
-
+    # If it has a path and is not a known category-only path, it's likely an article
     return True
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1:
-        url = sys.argv[1]
-        if validate_url(url):
-            sys.exit(0)
-        else:
-            sys.exit(1)
+    if len(sys.argv) < 2:
+        sys.exit(0) # Handle empty/no arg gracefully for shell piping
+    url_to_test = sys.argv[1]
+    if validate_url(url_to_test):
+        sys.exit(0) # Valid
+    else:
+        sys.exit(1) # Invalid

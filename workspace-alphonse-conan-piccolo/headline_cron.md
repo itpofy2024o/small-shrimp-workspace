@@ -1,6 +1,6 @@
 # TIMEZONE: Australia/Perth
 
-# Restriction: news search result must be within the last 3.5 hours counting from TIMESTAMP, to ensure relevance and timeliness of the news stories included in the output. This means that any news article published more than 3.5 hours before the TIMESTAMP should be excluded from the results, even if it is still accessible online. This helps maintain a focus on current events and developments that are most likely to impact markets, geopolitics, and other areas of interest in a timely manner. For example when it is May 3rd but you gave me a source that published at 2026-04-28 16:22, that is more than 3.5 hours old, so it should be excluded. Please ensure that all news articles included in the output adhere to this 3.5-hour freshness requirement.
+# Restriction: news search result must be within the last 7 hours counting from TIMESTAMP, to ensure relevance and timeliness of the news stories included in the output. This means that any news article published more than 7 hours before the TIMESTAMP should be excluded from the results, even if it is still accessible online. This helps maintain a focus on current events and developments that are most likely to impact markets, geopolitics, and other areas of interest in a timely manner. For example when it is May 3rd but you gave me a source that published at 2026-04-28 16:22, that is more than 7 hours old, so it should be excluded. Please ensure that all news articles included in the output adhere to this 7-hour freshness requirement.
 
 # SLOT = HH:MM of the sweep in Australia/Perth
 # DATE = YYYYMMDD of today in Australia/Perth
@@ -8,7 +8,7 @@
 
 # Step 1: exec mkdir -p ./news/
 # Step 2: Use ddg-web-search skill first. If unavailable, use news-summary. If unavailable, use agent browser. If unavailable, use tavily (tavily, tavily_search, tavily_extract). And If still failed, wait 5 minutes and retry.
-#         Search for ALL that is in International headlines whether it is related to one nation or one famous person or across boarders in the last 3.5 hours counting from TIMESTAMP. Use search terms: "international news", "world news", "global news", "international headlines", "world headlines", "global headlines". 
+#         Search for ALL that is in International headlines whether it is related to one nation or one famous person or across boarders in the last 7 hours counting from TIMESTAMP. Use search terms: "international news", "world news", "global news", "international headlines", "world headlines", "global headlines". 
 # ⚠️ Step 2b: QMD/LOCAL SEARCH PROHIBITION
 #         NEVER use QMD, local document search, or local file indexing tools for news searches.
 #         Use ONLY live web search tools: ddg-web-search, news-summary, tavily, brave search api.
